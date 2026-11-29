@@ -25,6 +25,7 @@ When one of these issues closes, remove its row.
 
 - Component libraries (React Aria) are imported only in `src/app/ui/`. Each component we use gets a wrapper there, with props in our own terms, styled by a CSS module using the site's variables. Pages, views and logic import the wrapper, never the library. `no-restricted-imports` in `.oxlintrc.json` enforces this, so add any new library to it.
 - Wrappers are tested through their behaviour in a real browser: `*.browser.test.tsx`, with Vitest Browser Mode and `vitest-browser-react` (see `vitest.config.mts`).
+- Wrappers and other sizeable presentational components (props in, no data, routes or business logic) get a visual gallery too: `*.visual.test.tsx`, with variants side by side in a `Gallery` and each state reached by interacting in its own `Stage` (`src/visual/`). `npm run test:visual` saves them as PNGs in `.visual/`. Screenshots are never committed: the Visual workflow renders a PR and its base, and when they differ, comments on the PR and labels it `visual changes`. A difference doesn't fail the check.
 
 ## Adding gyms
 
