@@ -5,15 +5,15 @@ import ClimbingHoldsPage from "./page";
 
 describeLinkPage("climbing holds page", ClimbingHoldsPage);
 
-describe("Escape's Black November callout", () => {
-  // The page decides when it's imported, so import a fresh copy at the given time.
-  async function renderAt(time: string) {
-    vi.setSystemTime(new Date(time));
-    vi.resetModules();
-    const { default: Page } = await import("./page");
-    return renderToStaticMarkup(<Page />);
-  }
+// The page decides when it's imported, so import a fresh copy at the given time.
+async function renderAt(time: string) {
+  vi.setSystemTime(new Date(time));
+  vi.resetModules();
+  const { default: Page } = await import("./page");
+  return renderToStaticMarkup(<Page />);
+}
 
+describe("Escape's Black November callout", () => {
   afterEach(() => {
     vi.useRealTimers();
   });

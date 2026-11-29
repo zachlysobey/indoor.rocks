@@ -5,15 +5,15 @@ import IndoorClimbingTvPage from "./page";
 
 describeLinkPage("indoor climbing TV page", IndoorClimbingTvPage);
 
-describe("Pro Climbing League 2027 callout", () => {
-  // The page decides when it's imported, so import a fresh copy at the given time.
-  async function renderAt(time: string) {
-    vi.setSystemTime(new Date(time));
-    vi.resetModules();
-    const { default: Page } = await import("./page");
-    return renderToStaticMarkup(<Page />);
-  }
+// The page decides when it's imported, so import a fresh copy at the given time.
+async function renderAt(time: string) {
+  vi.setSystemTime(new Date(time));
+  vi.resetModules();
+  const { default: Page } = await import("./page");
+  return renderToStaticMarkup(<Page />);
+}
 
+describe("Pro Climbing League 2027 callout", () => {
   afterEach(() => {
     vi.useRealTimers();
   });

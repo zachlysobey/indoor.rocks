@@ -28,6 +28,19 @@ function Fruit({ initial = [], onChange = () => {} }: { initial?: string[]; onCh
   );
 }
 
+// A tall page that shrinks with each pick, like the gym list, with the box low enough that the
+// list doesn't fit below it.
+function Shrinking() {
+  const [value, setValue] = useState<string[]>([]);
+  return (
+    <>
+      <div style={{ height: "85vh" }} />
+      <MultiSelect label="Fruit" options={options} value={value} onChange={setValue} />
+      <div style={{ height: `${300 - 100 * value.length}vh` }} />
+    </>
+  );
+}
+
 const box = page.getByRole("combobox", { name: "Fruit" });
 // The list opens in a popover outside the component, so these look across the whole page.
 const listed = () => page.getByRole("option").elements().map(option => option.textContent);
@@ -123,18 +136,6 @@ describe("MultiSelect", () => {
   });
 
   it("stays below the box, and on screen, as picks change the page's length", async () => {
-    // A tall page that shrinks with each pick, like the gym list, with the box low enough that the
-    // list doesn't fit below it.
-    function Shrinking() {
-      const [value, setValue] = useState<string[]>([]);
-      return (
-        <>
-          <div style={{ height: "85vh" }} />
-          <MultiSelect label="Fruit" options={options} value={value} onChange={setValue} />
-          <div style={{ height: `${300 - 100 * value.length}vh` }} />
-        </>
-      );
-    }
     document.body.style.position = "relative"; // as the site's is
     await render(<Shrinking />);
     await box.click();

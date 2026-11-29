@@ -20,7 +20,7 @@ export function compare(baseDir: string, headDir: string, outDir: string): Visua
   const head = new Set(pngsIn(headDir));
   const diff: VisualDiff = { changed: [], added: [], removed: [], unchanged: [] };
 
-  for (const name of [...new Set([...base, ...head])].sort()) {
+  for (const name of [...new Set([...base, ...head])].toSorted()) {
     if (!base.has(name)) {
       copy(path.join(headDir, name), path.join(outDir, "added", name));
       diff.added.push(name);
@@ -52,11 +52,12 @@ export function hasChanges({ changed, added, removed }: VisualDiff) {
   return changed.length + added.length + removed.length > 0;
 }
 
+const section = (title: string, names: string[]) =>
+  names.length ? [`**${title}**`, ...names.map(name => `- ${label(name)}`), ""] : [];
+
 // The PR comment, found again by its marker to be updated rather than added to.
 export function report(diff: VisualDiff, imagesUrl: string) {
   if (!hasChanges(diff)) return `${marker}\n**No visual changes** in ${diff.unchanged.length} screenshots.\n`;
-  const section = (title: string, names: string[]) =>
-    names.length ? [`**${title}**`, ...names.map(name => `- ${label(name)}`), ""] : [];
   return [
     marker,
     "### Visual changes",

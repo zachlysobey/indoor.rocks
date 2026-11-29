@@ -7,13 +7,13 @@ import { wallGrid } from "./wallGrid";
 describe("wallGrid", () => {
   const css = readFileSync(new URL("../globals.css", import.meta.url), "utf8");
   const property = (name: string) => css.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1].trim();
+  const holes = (name: string) => Number(property(name)?.match(/calc\((\d+) \* var\(--hole-gap\)\)/)?.[1]);
 
   it("has the hole gap globals.css paints", () => {
     expect(property("--hole-gap")).toBe(`${wallGrid.holeGap}px`);
   });
 
   it("has the panel size globals.css paints", () => {
-    const holes = (name: string) => Number(property(name)?.match(/calc\((\d+) \* var\(--hole-gap\)\)/)?.[1]);
     expect(holes("--panel-w") * wallGrid.holeGap).toBe(wallGrid.panelWidth);
     expect(holes("--panel-h") * wallGrid.holeGap).toBe(wallGrid.panelHeight);
   });
