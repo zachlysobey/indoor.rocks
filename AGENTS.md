@@ -25,6 +25,10 @@ When one of these issues closes, remove its row.
 
 After opening or pushing to a PR, wait for its checks to finish (a few minutes), then read Copilot's review and the Visual workflow's comment, if there is one. Fix what they find, or reply saying why not.
 
+## Code style
+
+- One export per module, named after its file: `gymSlug.ts` exports `gymSlug`, and `companies/movement.ts` exports `movement`. A new helper, constant or record gets its own file, rather than joining an existing module. A type exported alongside is the only allowance. `dataModel.ts`, which holds the data types, and older modules that export several things, such as `gymFilter.ts`, aren't a pattern to follow.
+
 ## UI components
 
 - Component libraries (React Aria) are imported only in `src/app/ui/`. Each component we use gets a wrapper there, with props in our own terms, styled by a CSS module using the site's variables. Pages, views and logic import the wrapper, never the library. `no-restricted-imports` in `.oxlintrc.json` enforces this, so add any new library to it.
