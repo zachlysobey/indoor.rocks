@@ -13,6 +13,7 @@ import {
   filterCount,
   filterGyms,
   independent,
+  isGymSort,
   noFilter,
   sorts,
   type GymFilter,
@@ -27,6 +28,8 @@ type Props = {
   initialSort?: GymSort;
 };
 
+// amenityMap is a literal, so its keys are exactly the amenity names.
+// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Object.keys returns string[] for any object
 const amenityNames = Object.keys(amenityMap) as AmenityName[];
 
 // The chains filter's options: independents, in italics, then the chains biggest first, each with
@@ -70,7 +73,12 @@ export function GymList({ gyms, initialFilter = noFilter, initialSort = "region"
         </div>
         <label className={styles.field}>
           <span>Sort by</span>
-          <select value={sort} onChange={event => setSort(event.target.value as GymSort)}>
+          <select
+            value={sort}
+            onChange={event => {
+              if (isGymSort(event.target.value)) setSort(event.target.value);
+            }}
+          >
             {Object.entries(sorts).map(([value, label]) => (
               <option key={value} value={value}>
                 {label}
