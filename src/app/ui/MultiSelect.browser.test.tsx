@@ -117,6 +117,11 @@ describe("MultiSelect", () => {
     await expect.element(box).toHaveAttribute("aria-expanded", "true");
   });
 
+  it("types at 16px or more, so iOS doesn't zoom the page in on focus", async () => {
+    await render(<Fruit />);
+    expect(parseFloat(getComputedStyle(box.element()).fontSize)).toBeGreaterThanOrEqual(16);
+  });
+
   it("stays below the box, and on screen, as picks change the page's length", async () => {
     // A tall page that shrinks with each pick, like the gym list, with the box low enough that the
     // list doesn't fit below it.
