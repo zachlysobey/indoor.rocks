@@ -34,8 +34,6 @@ export const sorts = { region: "Region", name: "Name (A–Z)" } as const;
 
 export type GymSort = keyof typeof sorts;
 
-export const isGymSort = (value: string): value is GymSort => Object.hasOwn(sorts, value);
-
 // Lowercase and without accents, so "queretaro" finds Querétaro.
 const fold = (text: string) =>
   text

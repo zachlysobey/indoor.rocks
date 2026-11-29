@@ -13,12 +13,12 @@ import {
   filterCount,
   filterGyms,
   independent,
-  isGymSort,
   noFilter,
   sorts,
   type GymFilter,
   type GymSort,
 } from "./gymFilter";
+import { isGymSort } from "./isGymSort";
 import styles from "./page.module.css";
 
 type Props = {
