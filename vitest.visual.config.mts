@@ -10,6 +10,8 @@ export default defineConfig({
     name: "visual",
     include: ["src/**/*.visual.test.tsx"],
     setupFiles: ["src/visual/setup.ts"],
+    // With the last gallery gone, there's still a base to report as removed.
+    passWithNoTests: true,
     // toMatchScreenshot is used for its wait for a stable picture, then always saves what it got.
     update: true,
     browser: {

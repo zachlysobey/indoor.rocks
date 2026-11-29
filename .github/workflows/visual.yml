@@ -85,7 +85,8 @@ jobs:
         run: |
           # One comment, kept up to date. With no changes, it's only updated, never added.
           comment=$(gh api "$ISSUE/comments" --paginate \
-            --jq '.[] | select(.body | startswith("<!-- visual-diff -->")) | .id' | head -n 1)
+            --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- visual-diff -->"))) | .id' \
+            | head -n 1)
           if [ -n "$comment" ]; then
             gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$comment" -F body=@report.md > /dev/null
           elif [ "$CHANGES" = true ]; then
