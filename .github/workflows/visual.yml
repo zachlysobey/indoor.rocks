@@ -63,7 +63,7 @@ jobs:
       - name: DEBUG dump
         run: |
           cd head && mv .visual .visual-0
-          for i in $(seq 1 15); do
+          for i in $(seq 1 30); do
             npm run test:visual >/dev/null
             node scripts/visual-diff.mts compare .visual-0 .visual dbg-$i >/dev/null
             if jq -e '.changed | length > 0' dbg-$i/summary.json >/dev/null; then
