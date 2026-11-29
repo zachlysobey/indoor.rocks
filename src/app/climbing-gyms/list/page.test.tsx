@@ -23,9 +23,10 @@ describe("list page", () => {
   it("heads each country's regions with the country, in order", () => {
     const headings = [...html.matchAll(/id="((?:country|region)-[A-Z-]+)"/g)].map(([, id]) => id);
     expect(headings).toEqual(
-      countries.flatMap(country =>
-        [`country-${country.id}`].concat(country.regions.map(region => `region-${region.id}`)),
-      ),
+      countries.flatMap(country => [
+        `country-${country.id}`,
+        ...country.regions.map(region => `region-${region.id}`),
+      ]),
     );
   });
 
