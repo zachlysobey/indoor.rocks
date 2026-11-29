@@ -104,6 +104,7 @@
 /* As wide as the box it drops from, but never wider than the screen: React Aria closes the list
    when the page scrolls, and an overflowing list scrolls the page sideways as it opens. */
 .popover {
+  display: flex;
   box-sizing: border-box;
   width: var(--trigger-width);
   max-width: calc(100vw - 24px);
@@ -113,7 +114,11 @@
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
 }
 
+/* At most 16rem, and at most the height React Aria gives the popover, which is what's left on
+   screen: the list scrolls within it rather than running off the bottom. */
 .list {
+  flex: 1;
+  min-height: 0;
   max-height: 16rem;
   padding: 0.25rem;
   overflow-y: auto;

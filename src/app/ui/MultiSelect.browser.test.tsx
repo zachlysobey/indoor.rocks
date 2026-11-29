@@ -97,6 +97,26 @@ describe("MultiSelect", () => {
     expect(onChange).toHaveBeenLastCalledWith(["apple"]);
   });
 
+  it("scrolls a long list within the space left below the box, keeping it on screen", async () => {
+    // The box low enough that the list's full height doesn't fit below it.
+    const many = Array.from({ length: 30 }, (_, i) => ({ value: `${i}`, text: `Fruit ${i}` }));
+    await render(
+      <>
+        <div style={{ height: "75vh" }} />
+        <MultiSelect label="Fruit" options={many} value={[]} onChange={() => {}} />
+      </>,
+    );
+    await box.click();
+    await userEvent.keyboard("{End}");
+    const list = page.getByRole("listbox").element();
+    expect(list.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight);
+    expect(list.scrollHeight).toBeGreaterThan(list.clientHeight);
+    expect(page.getByRole("option", { name: "Fruit 29" }).element().getBoundingClientRect().bottom).toBeLessThanOrEqual(
+      window.innerHeight,
+    );
+    await expect.element(box).toHaveAttribute("aria-expanded", "true");
+  });
+
   it("stays below the box, and on screen, as picks change the page's length", async () => {
     // A tall page that shrinks with each pick, like the gym list, with the box low enough that the
     // list doesn't fit below it.
