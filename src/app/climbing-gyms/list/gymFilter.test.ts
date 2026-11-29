@@ -20,7 +20,7 @@ const ropes = gym("Rope Works", { city: "Austin", region: "TX", country: "US" },
 const both = gym("Café Cumbre", { city: "Santiago", region: "QUE", country: "MX" }, ["bouldering", "lead"]);
 const gyms = [boulder, ropes, both];
 
-const names = (found: ClimbingGym[]) => found.map(found => found.name);
+const names = (found: ClimbingGym[]) => found.map(({ name }) => name);
 const search = (query: string, has: AmenityName[] = [], country = "") =>
   names(filterGyms(gyms, { ...noFilter, query, country, amenities: has }));
 

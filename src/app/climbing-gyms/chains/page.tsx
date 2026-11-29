@@ -18,11 +18,11 @@ export default function GymChainsPage() {
   const gyms = getData().climbingGyms;
   const chains = gymChains(gyms);
   const chainGyms = chains.reduce((count, chain) => count + chain.gyms.length, 0);
-  const groups = chains.map(({ company, gyms }, i) => ({
+  const groups = chains.map(({ company, gyms: members }, i) => ({
     id: `chain-${i}`,
     name: company.name,
     website: company.website,
-    gyms,
+    gyms: members,
   }));
 
   return (
