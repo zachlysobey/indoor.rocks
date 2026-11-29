@@ -63,7 +63,8 @@ describe("companies", () => {
   });
 
   it("links only to https websites", () => {
-    for (const { company } of chains)
-      if (company.website) expect(new URL(company.website).protocol, company.name).toBe("https:");
+    const websites = chains.flatMap(({ company: { name, website } }) => (website ? [{ name, website }] : []));
+    expect(websites.length).toBeGreaterThan(0);
+    for (const { name, website } of websites) expect(new URL(website).protocol, name).toBe("https:");
   });
 });

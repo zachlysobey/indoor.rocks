@@ -68,7 +68,7 @@ describe("MultiSelect", () => {
   });
 
   it("picks with the keyboard, keeping the list open for more", async () => {
-    const onChange = vi.fn();
+    const onChange = vi.fn<(value: string[]) => void>();
     await render(<Fruit onChange={onChange} />);
     await userEvent.type(box, "ban");
     await userEvent.keyboard("{ArrowDown}{Enter}");
@@ -81,7 +81,7 @@ describe("MultiSelect", () => {
   });
 
   it("unpicks an option picked again", async () => {
-    const onChange = vi.fn();
+    const onChange = vi.fn<(value: string[]) => void>();
     await render(<Fruit initial={["apple"]} onChange={onChange} />);
     await box.click();
     const apple = page.getByRole("option", { name: /Apple/ });
@@ -91,7 +91,7 @@ describe("MultiSelect", () => {
   });
 
   it("shows each pick as a pill, which its remove button takes out", async () => {
-    const onChange = vi.fn();
+    const onChange = vi.fn<(value: string[]) => void>();
     await render(<Fruit initial={["apple", "banana"]} onChange={onChange} />);
     expect(pills()).toEqual(["Apple", "Banana"]);
     await expect.element(box).not.toHaveAttribute("placeholder");
@@ -101,7 +101,7 @@ describe("MultiSelect", () => {
   });
 
   it("takes out the last pick on Backspace in an empty box, but not while there's text", async () => {
-    const onChange = vi.fn();
+    const onChange = vi.fn<(value: string[]) => void>();
     await render(<Fruit initial={["apple", "banana"]} onChange={onChange} />);
     await userEvent.type(box, "x");
     await userEvent.keyboard("{Backspace}");
