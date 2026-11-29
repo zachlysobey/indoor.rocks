@@ -97,6 +97,15 @@
       "rules": {
         "no-restricted-imports": "off"
       }
+    },
+    {
+      "files": [
+        "**/*.test.*"
+      ],
+      "rules": {
+        "oxc/no-map-spread": "off",
+        "react/no-object-type-as-default-prop": "off"
+      }
     }
   ]
 }
