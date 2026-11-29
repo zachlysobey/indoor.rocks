@@ -64,12 +64,6 @@
         "maxArgs": 2
       }
     ],
-    "vitest/valid-title": [
-      "error",
-      {
-        "ignoreTypeOfDescribeName": true
-      }
-    ],
     "no-restricted-imports": [
       "error",
       {
