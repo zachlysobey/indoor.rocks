@@ -101,9 +101,12 @@
   font-size: 0.9rem;
 }
 
-/* As wide as the box it drops from. */
+/* As wide as the box it drops from, but never wider than the screen: React Aria closes the list
+   when the page scrolls, and an overflowing list scrolls the page sideways as it opens. */
 .popover {
+  box-sizing: border-box;
   width: var(--trigger-width);
+  max-width: calc(100vw - 24px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);

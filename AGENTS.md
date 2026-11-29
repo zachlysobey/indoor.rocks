@@ -24,7 +24,7 @@ When one of these issues closes, remove its row.
 ## UI components
 
 - Component libraries (React Aria) are imported only in `src/app/ui/`. Each component we use gets a wrapper there, with props in our own terms, styled by a CSS module using the site's variables. Pages, views and logic import the wrapper, never the library. `no-restricted-imports` in `.oxlintrc.json` enforces this, so add any new library to it.
-- Wrappers are tested through their behaviour in jsdom with Testing Library (`// @vitest-environment jsdom` at the top of the test).
+- Wrappers are tested through their behaviour in a real browser: `*.browser.test.tsx`, with Vitest Browser Mode and `vitest-browser-react` (see `vitest.config.mts`).
 
 ## Adding gyms
 
