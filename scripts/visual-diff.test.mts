@@ -11,7 +11,7 @@ const files = (name: string) =>
   fs
     .readdirSync(dir(name), { recursive: true, encoding: "utf8" })
     .filter(file => file.endsWith(".png"))
-    .sort();
+    .toSorted();
 
 // A solid-colour PNG, saved under `<set>/<name>`.
 function png(set: string, name: string, { width = 4, height = 4, red = 0 } = {}) {

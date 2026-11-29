@@ -1,5 +1,7 @@
 import type { Point } from "./geometry/Point";
 
+const fmt = ({ x, y }: Point) => `${x.toFixed(1)},${y.toFixed(1)}`;
+
 /* An SVG path for a hold: a smooth, lumpy closed shape centered on the origin, made from a ring of
    jittered points joined with a Catmull-Rom spline. Stays within `extent` of the center; `squash`
    below 1 flattens it into a crimp or an edge. */
@@ -11,7 +13,6 @@ export function holdPath(extent: number, squash: number, random: () => number): 
     return { x: Math.cos(angle) * r, y: Math.sin(angle) * r * squash };
   });
   const at = (i: number) => points[(i + count) % count];
-  const fmt = ({ x, y }: Point) => `${x.toFixed(1)},${y.toFixed(1)}`;
 
   let d = `M${fmt(points[0])}`;
   for (let i = 0; i < count; i++) {

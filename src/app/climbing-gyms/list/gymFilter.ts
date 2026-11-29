@@ -74,4 +74,4 @@ export const filterGyms = (gyms: ClimbingGym[], { query, country, chains, amenit
 const collator = new Intl.Collator("en", { sensitivity: "base" });
 
 export const byName = (gyms: ClimbingGym[]): ClimbingGym[] =>
-  [...gyms].sort((a, b) => collator.compare(a.name, b.name));
+  gyms.toSorted((a, b) => collator.compare(a.name, b.name));
