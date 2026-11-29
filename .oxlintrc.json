@@ -17,7 +17,8 @@
     "next-env.d.ts"
   ],
   "options": {
-    "typeAware": true
+    "typeAware": true,
+    "typeCheck": true
   },
   "categories": {
     "correctness": "error",
