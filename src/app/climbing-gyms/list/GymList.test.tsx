@@ -52,7 +52,7 @@ describe("GymList", () => {
     const independents = gyms.filter(gym => !gym.parent).length;
     expect(first).toEqual({ value: "", text: "Independent", label: <em>Independent</em>, detail: `(${independents})` });
     expect(rest).toEqual(
-      gymChains(gyms).map(({ company, gyms }) => ({ value: company.name, text: company.name, detail: `(${gyms.length})` })),
+      gymChains(gyms).map(({ company, gyms: memberGyms }) => ({ value: company.name, text: company.name, detail: `(${memberGyms.length})` })),
     );
   });
 

@@ -93,14 +93,14 @@ describe("regions", () => {
     expect(new Set(codes).size).toBe(codes.length);
   });
 
-  it.each(countries)("lists $name's regions alphabetically by name", ({ regions }) => {
-    const names = regions.map(region => region.name);
+  it.each(countries)("lists $name's regions alphabetically by name", country => {
+    const names = country.regions.map(region => region.name);
     expect(names).toEqual(names.toSorted((a, b) => a.localeCompare(b, "en")));
   });
 
   // Codes repeat across countries ("WA"), but a repeat within one would merge two groups.
-  it.each(countries)("gives each of $name's regions a unique code", ({ regions }) => {
-    const codes = regions.map(region => region.code);
+  it.each(countries)("gives each of $name's regions a unique code", country => {
+    const codes = country.regions.map(region => region.code);
     expect(new Set(codes).size).toBe(codes.length);
   });
 
