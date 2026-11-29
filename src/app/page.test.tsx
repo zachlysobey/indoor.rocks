@@ -9,10 +9,11 @@ import Home from "./page";
 
 describeLinkPage("home page", Home);
 
+// Outside Next, <Link> doesn't get the trailingSlash config and drops the slash, so compare without it.
+const unslashed = (href: string) => href.replace(/(.)\/$/, "$1");
+
 describe("home page", () => {
   const html = renderToStaticMarkup(<Home />);
-  // Outside Next, <Link> doesn't get the trailingSlash config and drops the slash, so compare without it.
-  const unslashed = (href: string) => href.replace(/(.)\/$/, "$1");
   const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map(([, href]) => unslashed(href));
 
   it("says how many gyms are listed", () => {

@@ -15,5 +15,5 @@ export const gymChains = (gyms: ClimbingGym[]): GymChain[] => {
   }
   return [...byCompany]
     .map(([company, memberGyms]) => ({ company, gyms: memberGyms }))
-    .sort((a, b) => b.gyms.length - a.gyms.length || a.company.name.localeCompare(b.company.name));
+    .toSorted((a, b) => b.gyms.length - a.gyms.length || a.company.name.localeCompare(b.company.name));
 };

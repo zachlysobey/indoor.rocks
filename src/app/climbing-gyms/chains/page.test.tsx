@@ -34,7 +34,7 @@ describe("chains page", () => {
       html.indexOf(`<span>${company.name.replaceAll("&", "&amp;")}</span>`),
     );
     expect(positions).not.toContain(-1);
-    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(positions).toEqual(positions.toSorted((a, b) => a - b));
   });
 
   it("starts with every chain collapsed", () => {
