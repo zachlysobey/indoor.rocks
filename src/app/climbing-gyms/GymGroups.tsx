@@ -57,7 +57,7 @@ function reveal(item: HTMLElement, scroller: HTMLElement | null | undefined, beh
 export function GymGroups({ groups, selected, route, onHover, scroller, level = 2 }: Props) {
   const router = useRouter();
   const GroupHeading = `h${level}` as const;
-  const GymHeading = `h${level + 1}` as "h3" | "h4";
+  const GymHeading = level === 2 ? "h3" : "h4";
 
   // Groups start collapsed. Selecting a gym (from the URL, or from outside, like a map pin) opens
   // its group, during render rather than in an effect, so its card exists by the time the reveal
