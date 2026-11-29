@@ -5,7 +5,8 @@
     "jsx-a11y",
     "nextjs",
     "import",
-    "typescript"
+    "typescript",
+    "oxc"
   ],
   "ignorePatterns": [
     ".next/**",
