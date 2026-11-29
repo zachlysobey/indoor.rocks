@@ -88,6 +88,7 @@ export function GymGroups({ groups, selected, route, onHover, scroller, level = 
     if (selectedItem.current)
       reveal(selectedItem.current, scroller?.current, mounted.current ? "smooth" : "instant");
     mounted.current = true;
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- the ref moves to the new card, so a new selection has to run this again
   }, [selected, scroller]);
 
   // Escape deselects, from anywhere on the page. If keyboard focus is in the card, it moves to the
