@@ -14,7 +14,10 @@ const options: MultiSelectOption[] = [
   { value: "ri", text: "Rhode Island" },
 ];
 
-function Region({ initial = [], placeholder = "Search regions" }: { initial?: string[]; placeholder?: string }) {
+// A default prop's [] would be a new array on every render.
+const noPicks: string[] = [];
+
+function Region({ initial = noPicks, placeholder = "Search regions" }: { initial?: string[]; placeholder?: string }) {
   const [value, setValue] = useState(initial);
   return <MultiSelect label="Region" placeholder={placeholder} options={options} value={value} onChange={setValue} />;
 }

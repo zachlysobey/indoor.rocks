@@ -1,5 +1,8 @@
 "use client";
 
+// The wall is laid out once and never reordered, so each volume, face and hold keeps its index.
+/* oxlint-disable react/no-array-index-key */
+
 import { useSyncExternalStore } from "react";
 import styles from "./ClimbingWall.module.css";
 import type { Point } from "./geometry/Point";

@@ -11,8 +11,12 @@ const options: MultiSelectOption[] = [
   { value: "banana", text: "Banana" },
 ];
 
+// Defaults for Fruit's props, made once: in the parameters they'd be new on every render.
+const noPicks: string[] = [];
+const ignore = () => {};
+
 // The select with its value in state, as a page would hold it, reporting each change.
-function Fruit({ initial = [], onChange = () => {} }: { initial?: string[]; onChange?: (value: string[]) => void }) {
+function Fruit({ initial = noPicks, onChange = ignore }: { initial?: string[]; onChange?: (value: string[]) => void }) {
   const [value, setValue] = useState(initial);
   return (
     <MultiSelect
