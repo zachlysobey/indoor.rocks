@@ -7,7 +7,8 @@
     "import",
     "typescript",
     "oxc",
-    "unicorn"
+    "unicorn",
+    "vitest"
   ],
   "ignorePatterns": [
     ".next/**",
@@ -47,6 +48,28 @@
     "react/no-unescaped-entities": "error",
     "react/react-in-jsx-scope": "off",
     "react/require-render-return": "error",
+    "vitest/expect-expect": [
+      "error",
+      {
+        "assertFunctionNames": [
+          "expect",
+          "expect.*",
+          "screenshot"
+        ]
+      }
+    ],
+    "vitest/valid-expect": [
+      "error",
+      {
+        "maxArgs": 2
+      }
+    ],
+    "vitest/valid-title": [
+      "error",
+      {
+        "ignoreTypeOfDescribeName": true
+      }
+    ],
     "no-restricted-imports": [
       "error",
       {
