@@ -14,10 +14,20 @@
     "next-env.d.ts"
   ],
   "categories": {
-    "correctness": "error"
+    "correctness": "error",
+    "suspicious": "error"
   },
   "rules": {
     "import/no-anonymous-default-export": "warn",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": [
+          "**/*.css",
+          "@fontsource-variable/*"
+        ]
+      }
+    ],
     "jsx-a11y/alt-text": [
       "error",
       {
@@ -32,8 +42,8 @@
     "react-hooks/rules-of-hooks": "error",
     "react-hooks/unsupported-syntax": "warn",
     "react/display-name": "error",
-    "react/jsx-no-comment-textnodes": "error",
     "react/no-unescaped-entities": "error",
+    "react/react-in-jsx-scope": "off",
     "react/require-render-return": "error",
     "no-restricted-imports": [
       "error",
