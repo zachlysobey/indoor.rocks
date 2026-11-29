@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { getData } from "../../getData";
 import { gymChains } from "../../gymChains";
 import { gymSlug } from "../../gymSlug";
-import { describeLinkPage } from "../../linkPageChecks";
+import { linkPageChecks } from "../../linkPageChecks";
 import { gymRoutes } from "../gymRoutes";
 import GymChainsPage from "./page";
 
@@ -13,9 +13,9 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-describeLinkPage("chains page", GymChainsPage);
-
 describe("chains page", () => {
+  linkPageChecks(GymChainsPage);
+
   const html = renderToStaticMarkup(<GymChainsPage />);
   const chains = gymChains(getData().climbingGyms);
 

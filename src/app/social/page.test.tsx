@@ -1,4 +1,7 @@
-import { describeLinkPage } from "../linkPageChecks";
+import { describe } from "vitest";
+import { linkPageChecks } from "../linkPageChecks";
 import ClimbingSocialMediaPage from "./page";
 
-describeLinkPage("climbing social media page", ClimbingSocialMediaPage);
+describe("climbing social media page", () => {
+  linkPageChecks(ClimbingSocialMediaPage);
+});

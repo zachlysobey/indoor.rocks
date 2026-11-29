@@ -1,4 +1,7 @@
-import { describeLinkPage } from "../linkPageChecks";
+import { describe } from "vitest";
+import { linkPageChecks } from "../linkPageChecks";
 import HomeWallsPage from "./page";
 
-describeLinkPage("home walls page", HomeWallsPage);
+describe("home walls page", () => {
+  linkPageChecks(HomeWallsPage);
+});
