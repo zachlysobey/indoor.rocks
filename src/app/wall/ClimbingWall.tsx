@@ -5,6 +5,9 @@ import styles from "./ClimbingWall.module.css";
 import type { Point } from "./geometry/Point";
 import { wallLayout } from "./wallLayout";
 
+// React's style type has no custom properties, so name the one a hold's CSS reads its colour from.
+const holdStyle = (color: string): React.CSSProperties & { "--hold-color": string } => ({ "--hold-color": color });
+
 // A new wall on every page load: laid out in the browser from a random seed, once, then kept for
 // the life of the page (the layout doesn't remount on client-side navigation, so the wall stays put
 // between pages). The server, and the first render while hydrating, draw no wall at all.
@@ -52,7 +55,7 @@ export default function ClimbingWall() {
           key={`h${i}`}
           transform={`translate(${hold.at.x.toFixed(1)} ${hold.at.y.toFixed(1)}) rotate(${hold.rotation.toFixed(0)})`}
           filter="url(#wall-shadow)"
-          style={{ "--hold-color": hold.color } as React.CSSProperties}
+          style={holdStyle(hold.color)}
         >
           <path d={hold.path} className={styles.holdBody} />
           <path d={hold.path} fill="url(#hold-shine)" className={styles.holdShine} />
