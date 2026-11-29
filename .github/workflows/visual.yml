@@ -1,0 +1,100 @@
+name: Visual
+
+# Renders the visual galleries (`npm run test:visual`) for a PR and for the commit it's based on, and
+# reports what looks different: a comment on the PR and the `visual changes` label. A difference never
+# fails the check; only a gallery that won't render does. No screenshots are kept between runs.
+on:
+  pull_request:
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LABEL: visual changes
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write # the comment
+      issues: write # the label, created on first use
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: head
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: head/.nvmrc
+          cache: npm
+          cache-dependency-path: |
+            head/package-lock.json
+            base/package-lock.json
+
+      - name: Render the PR
+        working-directory: head
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium-headless-shell
+          npm run test:visual
+
+      - name: Render the base
+        working-directory: base
+        run: |
+          # From before there were galleries, there's nothing to compare against: all are new.
+          if [ "$(npm pkg get scripts.test:visual)" = "{}" ]; then exit 0; fi
+          npm ci
+          npx playwright install chromium-headless-shell
+          npm run test:visual
+
+      - name: Compare
+        id: compare
+        run: |
+          node head/scripts/visual-diff.mts compare base/.visual head/.visual visual-diff
+          echo "changes=$(jq '(.changed + .added + .removed) | length > 0' visual-diff/summary.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the images
+        id: upload
+        if: steps.compare.outputs.changes == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: visual-diff
+          path: visual-diff/
+
+      - name: Write the report
+        env:
+          IMAGES: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          node head/scripts/visual-diff.mts report visual-diff "$IMAGES" > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      # A fork's PR gets a read-only token: its report is only in the run's summary.
+      - name: Comment and label
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANGES: ${{ steps.compare.outputs.changes }}
+          ISSUE: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}
+        run: |
+          # One comment, kept up to date. With no changes, it's only updated, never added.
+          comment=$(gh api "$ISSUE/comments" --paginate \
+            --jq '.[] | select(.body | startswith("<!-- visual-diff -->")) | .id' | head -n 1)
+          if [ -n "$comment" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$comment" -F body=@report.md > /dev/null
+          elif [ "$CHANGES" = true ]; then
+            gh api "$ISSUE/comments" -F body=@report.md > /dev/null
+          fi
+
+          labelled=$(gh api "$ISSUE/labels" --jq "any(.name == \"$LABEL\")")
+          if [ "$CHANGES" = true ] && [ "$labelled" = false ]; then
+            gh api "$ISSUE/labels" -f "labels[]=$LABEL" > /dev/null
+          elif [ "$CHANGES" = false ] && [ "$labelled" = true ]; then
+            gh api -X DELETE "$ISSUE/labels/$(jq -rn --arg l "$LABEL" '$l | @uri')" > /dev/null
+          fi

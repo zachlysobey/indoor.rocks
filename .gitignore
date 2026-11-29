@@ -9,6 +9,7 @@
 # testing
 /coverage
 /.vitest/
+/.visual/
 
 # next.js
 /.next/

@@ -1,0 +1,24 @@
+/* Fixed widths, so a picture changes only when what's in it does. */
+.gallery,
+.stage {
+  width: 32rem;
+  padding: 1rem;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.variant {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.name {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
