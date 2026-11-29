@@ -30,7 +30,13 @@ export function Stage({ height, children }: { height: number; children: ReactNod
 // Saves a picture of the rendered Gallery or Stage once it's stable, as `<name>.png`.
 export async function screenshot(name: string) {
   await document.fonts.ready;
-  await expect.element(page.getByTestId("visual")).toMatchScreenshot(name, {
+  const visual = page.getByTestId("visual");
+  // Chromium doesn't always repaint all of what's just been hidden: a sliver of an input's
+  // placeholder can outlast the text typed over it, in some runs and not others. Moving the picture
+  // onto a layer of its own paints it afresh.
+  visual.element().style.willChange = "transform";
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await expect.element(visual).toMatchScreenshot(name, {
     screenshotOptions: { animations: "disabled", caret: "hide" },
   });
 }
