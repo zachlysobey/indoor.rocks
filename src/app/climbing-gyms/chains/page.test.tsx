@@ -48,6 +48,8 @@ describe("chains page", () => {
   });
 
   it("links out to each chain's website", () => {
-    for (const { company } of chains) if (company.website) expect(html).toContain(`href="${company.website}"`);
+    const websites = chains.flatMap(({ company }) => company.website ?? []);
+    expect(websites.length).toBeGreaterThan(0);
+    for (const website of websites) expect(html).toContain(`href="${website}"`);
   });
 });
