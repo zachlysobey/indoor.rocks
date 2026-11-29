@@ -27,7 +27,7 @@ After opening or pushing to a PR, wait for its checks to finish (a few minutes),
 
 ## Code style
 
-- One export per module, named after its file: `gymSlug.ts` exports `gymSlug`, and `companies/movement.ts` exports `movement`. A new helper, constant or record gets its own file, rather than joining an existing module. A type exported alongside is the only allowance, besides what Next asks of route files (`metadata`, `generateStaticParams`). `dataModel.ts`, which holds the data types, is the exception.
+- One export per module, named after its file: `gymSlug.ts` exports `gymSlug`, and `companies/movement.ts` exports `movement`. A new helper, constant or record gets its own file, rather than joining an existing module. The only exceptions are a type exported alongside, what Next asks of route files (`metadata`, `generateStaticParams`), and `dataModel.ts`, which holds the data types.
 
 ## UI components
 
