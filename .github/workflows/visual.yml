@@ -62,9 +62,16 @@ jobs:
 
       - name: DEBUG dump
         run: |
-          cd head && rm -rf .visual-1 && mv .visual .visual-1 && npm run test:visual >/dev/null && cd ..
-          node head/scripts/visual-diff.mts compare head/.visual-1 head/.visual dbg-hh; cat dbg-hh/summary.json
-          for f in $(find visual-diff/changed -name '*.png' | sort); do echo "IMG $f $(base64 -w0 "$f")"; done
+          cd head && mv .visual .visual-0
+          for i in $(seq 1 15); do
+            npm run test:visual >/dev/null
+            node scripts/visual-diff.mts compare .visual-0 .visual dbg-$i >/dev/null
+            if jq -e '.changed | length > 0' dbg-$i/summary.json >/dev/null; then
+              echo "RUN $i"; jq -c .changed dbg-$i/summary.json
+              for f in $(find dbg-$i/changed -name '*.png' | sort); do echo "IMG $f $(base64 -w0 "$f")"; done
+            fi
+            rm -rf .visual
+          done
 
       - name: Upload the images
         id: upload
