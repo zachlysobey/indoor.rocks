@@ -28,9 +28,10 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Testing
 
-Unit tests use [Vitest](https://vitest.dev/) and live next to the code they cover, as `*.test.ts`:
+Tests use [Vitest](https://vitest.dev/) and live next to the code they cover. `*.test.ts(x)` run in Node; `*.browser.test.tsx` run in headless Chromium ([Browser Mode](https://vitest.dev/guide/browser/)), which needs installing once:
 
 ```bash
+npx playwright install chromium-headless-shell
 npm test            # run once
 npm run test:watch  # re-run on change
 ```
