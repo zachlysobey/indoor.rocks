@@ -1,0 +1,155 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  width: min(100%, 28rem);
+}
+
+.label {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The box: pills, then the text input taking what's left of the row, then the toggle. */
+.field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.25rem 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.field[data-focus-within] {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.pills {
+  display: contents;
+}
+
+.pills [role="grid"] {
+  display: contents;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  padding: 0.125rem 0.125rem 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--chip);
+  font-size: 0.85rem;
+  cursor: default;
+}
+
+.pill[data-focus-visible] {
+  outline: 2px solid var(--accent);
+}
+
+.remove,
+.toggle {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.remove {
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.toggle {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-left: auto;
+}
+
+.remove[data-focus-visible],
+.toggle[data-focus-visible] {
+  outline: 2px solid var(--accent);
+}
+
+@media (hover: hover) {
+  .remove[data-hovered],
+  .toggle[data-hovered] {
+    color: var(--accent);
+  }
+}
+
+.input {
+  flex: 1 1 6rem;
+  min-width: 6rem;
+  padding: 0.25rem;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+/* As wide as the box it drops from. */
+.popover {
+  width: var(--trigger-width);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12);
+}
+
+.list {
+  max-height: 16rem;
+  padding: 0.25rem;
+  overflow-y: auto;
+  outline: 0;
+  font-size: 0.9rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: calc(var(--radius) - 4px);
+  cursor: pointer;
+  outline: 0;
+}
+
+.option[data-focused] {
+  background: var(--chip);
+}
+
+/* A box, ticked when the option is picked. */
+.check {
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1.5px solid var(--muted);
+  border-radius: 3px;
+}
+
+.option[data-selected] .check {
+  border-color: var(--accent);
+  background: var(--accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.detail {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

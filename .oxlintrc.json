@@ -79,6 +79,34 @@
     "react/no-render-return-value": "error",
     "react/no-string-refs": "error",
     "react/no-unescaped-entities": "error",
-    "react/require-render-return": "error"
-  }
+    "react/require-render-return": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": [
+              "react-aria-components",
+              "react-aria-components/*",
+              "react-aria",
+              "react-aria/*",
+              "react-stately",
+              "react-stately/*"
+            ],
+            "message": "Use the wrappers in src/app/ui/ instead; only they import the component library."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/app/ui/**"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
 }

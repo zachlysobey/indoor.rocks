@@ -5,6 +5,7 @@ import { amenityMap, type AmenityName } from "../../data/amenityMap";
 import type { ClimbingGym } from "../../dataModel";
 import { gymSlug } from "../../gymSlug";
 import { countries, gymsByCountry } from "../../regions";
+import { MultiSelect, type MultiSelectOption } from "../../ui/MultiSelect";
 import { gymRoutes } from "../gymRoutes";
 import {
   byName,
@@ -28,6 +29,15 @@ type Props = {
 
 const amenityNames = Object.keys(amenityMap) as AmenityName[];
 
+// The chains filter's options: independents, in italics, then the chains biggest first, each with
+// its gym count.
+export const chainOptions = (gyms: ClimbingGym[]): MultiSelectOption[] =>
+  chainChoices(gyms).map(({ chain, count }) =>
+    chain === independent
+      ? { value: chain, text: "Independent", label: <em>Independent</em>, detail: `(${count})` }
+      : { value: chain, text: chain, detail: `(${count})` },
+  );
+
 // The list with the value added, or taken out if it's there.
 const toggled = <T,>(list: T[], value: T): T[] =>
   list.includes(value) ? list.filter(other => other !== value) : [...list, value];
@@ -42,7 +52,7 @@ export function GymList({ gyms, initialFilter = noFilter, initialSort = "region"
   const [sort, setSort] = useState(initialSort);
   const shown = useMemo(() => filterGyms(gyms, filter), [gyms, filter]);
   const filtering = filterCount(filter);
-  const chains = useMemo(() => chainChoices(gyms), [gyms]);
+  const chains = useMemo(() => chainOptions(gyms), [gyms]);
 
 
   return (
@@ -88,22 +98,13 @@ export function GymList({ gyms, initialFilter = noFilter, initialSort = "region"
               ))}
             </select>
           </label>
-          <fieldset className={styles.chains}>
-            <legend>Chain</legend>
-            <div className={styles.chainList}>
-              {chains.map(({ chain, count }) => (
-                <label key={chain}>
-                  <input
-                    type="checkbox"
-                    checked={filter.chains.includes(chain)}
-                    onChange={() => setFilter(current => ({ ...current, chains: toggled(current.chains, chain) }))}
-                  />
-                  {chain === independent ? <em>Independent</em> : chain}
-                  <span className={styles.count}>({count})</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <MultiSelect
+            label="Chain"
+            placeholder="Search chains"
+            options={chains}
+            value={filter.chains}
+            onChange={picked => setFilter(current => ({ ...current, chains: picked }))}
+          />
           <fieldset className={styles.amenities}>
             <legend>Has</legend>
             {amenityNames.map(name => (

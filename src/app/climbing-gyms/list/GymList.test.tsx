@@ -6,7 +6,7 @@ import { gymSlug } from "../../gymSlug";
 import { countries } from "../../regions";
 import { gymRoutes } from "../gymRoutes";
 import { byName, filterGyms, noFilter, type GymFilter } from "./gymFilter";
-import { GymList } from "./GymList";
+import { chainOptions, GymList } from "./GymList";
 
 // gymFilter.test.ts covers what matches; this covers what's shown.
 const gyms = getData().climbingGyms;
@@ -47,20 +47,21 @@ describe("GymList", () => {
     expect(options).toEqual(["", ...countries.map(country => country.code)]);
   });
 
-  it("lists independents first, then the chains biggest first, each with its count", () => {
-    const chains = [
-      ...filters(render()).matchAll(/<input type="checkbox"\/>((?:<em>)?[^<]*(?:<\/em>)?)<span[^>]*>\((\d+)\)</g),
-    ].map(([, name, count]) => [unescape(name), Number(count)]);
+  it("offers independents, in italics, then the chains biggest first, each with its count", () => {
+    const [first, ...rest] = chainOptions(gyms);
     const independents = gyms.filter(gym => !gym.parent).length;
-    expect(chains[0]).toEqual(["<em>Independent</em>", independents]);
-    expect(chains.slice(1)).toEqual(gymChains(gyms).map(({ company, gyms }) => [company.name, gyms.length]));
+    expect(first).toEqual({ value: "", text: "Independent", label: <em>Independent</em>, detail: `(${independents})` });
+    expect(rest).toEqual(
+      gymChains(gyms).map(({ company, gyms }) => ({ value: company.name, text: company.name, detail: `(${gyms.length})` })),
+    );
   });
 
-  it("checks the chains it starts filtering by", () => {
+  it("shows the chains it starts filtering by as pills in the chain box", () => {
     const [biggest] = gymChains(gyms);
-    const html = filters(render({ initialFilter: { ...noFilter, chains: [biggest.company.name] } }));
-    expect(html).toContain(`<input type="checkbox" checked=""/>${biggest.company.name}<span`);
-    expect(html).toContain('<input type="checkbox"/><em>Independent</em>');
+    const html = filters(render({ initialFilter: { ...noFilter, chains: [biggest.company.name, ""] } }));
+    expect(html).toMatch(/<label[^>]*>Chain<\/label>/);
+    const pills = [...html.matchAll(/role="row" aria-label="([^"]*)"/g)].map(([, name]) => unescape(name));
+    expect(pills).toEqual([biggest.company.name, "Independent"]);
   });
 
   it("keeps the filters behind a closed disclosure, until it starts filtering", () => {
