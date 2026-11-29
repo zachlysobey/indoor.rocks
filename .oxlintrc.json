@@ -6,7 +6,8 @@
     "nextjs",
     "import",
     "typescript",
-    "oxc"
+    "oxc",
+    "unicorn"
   ],
   "ignorePatterns": [
     ".next/**",
