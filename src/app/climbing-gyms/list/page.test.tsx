@@ -2,14 +2,14 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { getData } from "../../getData";
 import { gymSlug } from "../../gymSlug";
-import { describeLinkPage } from "../../linkPageChecks";
+import { linkPageChecks } from "../../linkPageChecks";
 import { gymsByCountry } from "../../regions";
 import { gymRoutes } from "../gymRoutes";
 import GymListPage from "./page";
 
-describeLinkPage("list page", GymListPage);
-
 describe("list page", () => {
+  linkPageChecks(GymListPage);
+
   const html = renderToStaticMarkup(<GymListPage />);
   const countries = gymsByCountry(getData().climbingGyms);
 

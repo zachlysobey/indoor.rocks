@@ -4,15 +4,15 @@ import { gymRoutes } from "./climbing-gyms/gymRoutes";
 import { featuredGym } from "./featuredGym";
 import { getData } from "./getData";
 import { gymSlug } from "./gymSlug";
-import { describeLinkPage } from "./linkPageChecks";
+import { linkPageChecks } from "./linkPageChecks";
 import Home from "./page";
-
-describeLinkPage("home page", Home);
 
 // Outside Next, <Link> doesn't get the trailingSlash config and drops the slash, so compare without it.
 const unslashed = (href: string) => href.replace(/(.)\/$/, "$1");
 
 describe("home page", () => {
+  linkPageChecks(Home);
+
   const html = renderToStaticMarkup(<Home />);
   const hrefs = [...html.matchAll(/href="([^"]*)"/g)].map(([, href]) => unslashed(href));
 
