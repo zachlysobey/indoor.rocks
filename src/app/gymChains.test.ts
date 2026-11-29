@@ -34,7 +34,7 @@ describe("gymChains", () => {
   ];
 
   it("groups gyms by parent, biggest first, then by name", () => {
-    expect(gymChains(gyms).map(({ company, gyms: members }) => [company.name, members.map(g => g.name)])).toEqual([
+    expect(gymChains(gyms).map(({ company, gyms: memberGyms }) => [company.name, memberGyms.map(g => g.name)])).toEqual([
       ["Big", ["Big 1", "Big 2"]],
       ["Alpha", ["Alpha 1"]],
       ["Zulu", ["Zulu 1"]],

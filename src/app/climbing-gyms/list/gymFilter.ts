@@ -22,7 +22,7 @@ export const chainOf = (gym: ClimbingGym): string => gym.parent?.name ?? indepen
 // biggest first.
 export const chainChoices = (gyms: ClimbingGym[]): { chain: string; count: number }[] => [
   { chain: independent, count: gyms.filter(gym => chainOf(gym) === independent).length },
-  ...gymChains(gyms).map(({ company, gyms: members }) => ({ chain: company.name, count: members.length })),
+  ...gymChains(gyms).map(({ company, gyms: memberGyms }) => ({ chain: company.name, count: memberGyms.length })),
 ];
 
 // How many filters are on, besides the search: the country, each chain and each amenity.
