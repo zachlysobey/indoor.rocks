@@ -16,6 +16,9 @@
     "build/**",
     "next-env.d.ts"
   ],
+  "options": {
+    "typeAware": true
+  },
   "categories": {
     "correctness": "error",
     "suspicious": "error"
@@ -48,6 +51,7 @@
     "react/no-unescaped-entities": "error",
     "react/react-in-jsx-scope": "off",
     "react/require-render-return": "error",
+    "typescript/consistent-return": "off",
     "vitest/expect-expect": [
       "error",
       {
