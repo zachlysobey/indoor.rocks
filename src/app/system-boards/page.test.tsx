@@ -1,4 +1,7 @@
-import { describeLinkPage } from "../linkPageChecks";
+import { describe } from "vitest";
+import { linkPageChecks } from "../linkPageChecks";
 import SystemBoardsPage from "./page";
 
-describeLinkPage("system boards page", SystemBoardsPage);
+describe("system boards page", () => {
+  linkPageChecks(SystemBoardsPage);
+});

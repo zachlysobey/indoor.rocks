@@ -1,9 +1,11 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { describeLinkPage } from "../linkPageChecks";
+import { linkPageChecks } from "../linkPageChecks";
 import IndoorClimbingTvPage from "./page";
 
-describeLinkPage("indoor climbing TV page", IndoorClimbingTvPage);
+describe("indoor climbing TV page", () => {
+  linkPageChecks(IndoorClimbingTvPage);
+});
 
 // The page decides when it's imported, so import a fresh copy at the given time.
 async function renderAt(time: string) {
