@@ -28,9 +28,10 @@ const gymSlugs = new Map(getData().climbingGyms.map(gym => [gymRoutes.page(gymSl
 async function ownMetadata(url: string): Promise<Metadata> {
   const path = new URL(url).pathname;
   const gym = gymSlugs.get(path);
+  const params: Record<string, string> = gym ? { gym } : {};
   const page: Page = await import(join(__dirname, gym ? "climbing-gym/[gym]" : path, "page.tsx"));
   return page.generateMetadata
-    ? page.generateMetadata({ params: Promise.resolve(gym ? { gym } : {}) })
+    ? page.generateMetadata({ params: Promise.resolve(params) })
     : (page.metadata ?? {});
 }
 
