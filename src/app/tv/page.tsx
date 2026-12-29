@@ -7,6 +7,9 @@ const pcl2027IsOn = Date.now() < Date.parse("2027-03-21T00:00:00Z");
 
 export const metadata: Metadata = {
   title: "Indoor Climbing TV · indoor.rocks",
+  description:
+    "Indoor climbing worth watching, mostly from the gym: the channels and competitions to follow.",
+  alternates: { canonical: "/tv/" },
 };
 
 // Channels link by ID (/channel/UC…) where we have one: handles can be renamed, IDs can't.

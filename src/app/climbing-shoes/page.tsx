@@ -3,6 +3,9 @@ import styles from "../linkPage.module.css";
 
 export const metadata: Metadata = {
   title: "Climbing Shoes · indoor.rocks",
+  description:
+    "The biggest climbing shoe brands, most popular first, with advice on picking a pair and keeping them fresh.",
+  alternates: { canonical: "/climbing-shoes/" },
 };
 
 export default function ClimbingShoesPage() {

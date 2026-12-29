@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { GymDetails } from "./climbing-gyms/GymDetails";
 import { gymRoutes } from "./climbing-gyms/gymRoutes";
@@ -6,6 +7,12 @@ import { featuredGym } from "./featuredGym";
 import { getData } from "./getData";
 import { gymSlug } from "./gymSlug";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  description:
+    "Find an indoor climbing gym on the map, and the rest of climbing inside: shoes, home walls, holds, system boards, and climbing worth watching.",
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   const count = getData().climbingGyms.length;

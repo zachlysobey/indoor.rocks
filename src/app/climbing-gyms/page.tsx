@@ -7,6 +7,9 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Climbing Gyms · indoor.rocks",
+  description:
+    "Browse indoor climbing gyms on a map, in one list by state or province, or by chain.",
+  alternates: { canonical: gymRoutes.index() },
 };
 
 // The gyms' landing page: a way into each view of them.

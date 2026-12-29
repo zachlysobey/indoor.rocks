@@ -4,6 +4,8 @@ import styles from "../linkPage.module.css";
 
 export const metadata: Metadata = {
   title: "Climbing on Social Media · indoor.rocks",
+  description: "Climbers and climbing accounts worth following on social media, by platform.",
+  alternates: { canonical: "/social/" },
 };
 
 // Instagram has no stable ID URLs like YouTube's /channel/UC…, so these link by handle.

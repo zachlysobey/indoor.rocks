@@ -8,6 +8,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Climbing Gym Chains · indoor.rocks",
+  description: "Indoor climbing gym chains, biggest first, with the gyms in each.",
   // Whatever's in ?focus=, it's the same page.
   alternates: { canonical: gymRoutes.chains() },
 };

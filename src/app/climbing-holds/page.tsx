@@ -4,6 +4,8 @@ import styles from "../linkPage.module.css";
 
 export const metadata: Metadata = {
   title: "Climbing Holds · indoor.rocks",
+  description: "Where to get climbing holds for a wall of your own: new, used, or made yourself.",
+  alternates: { canonical: "/climbing-holds/" },
 };
 
 // Checked when the static page is built, so the callout drops off with the first deploy after the
