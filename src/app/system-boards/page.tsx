@@ -5,6 +5,9 @@ import styles from "../linkPage.module.css";
 
 export const metadata: Metadata = {
   title: "System Boards · indoor.rocks",
+  description:
+    "Popular system boards: standardized training walls with the same holds in the same spots everywhere, lit up by an app.",
+  alternates: { canonical: "/system-boards/" },
 };
 
 export default function SystemBoardsPage() {

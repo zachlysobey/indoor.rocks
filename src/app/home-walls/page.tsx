@@ -4,6 +4,8 @@ import styles from "../linkPage.module.css";
 
 export const metadata: Metadata = {
   title: "Home Walls · indoor.rocks",
+  description: "Resources for building and climbing on a home climbing wall of your own.",
+  alternates: { canonical: "/home-walls/" },
 };
 
 export default function HomeWallsPage() {
